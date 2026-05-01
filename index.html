@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Product Analysis Tool</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>📊 Product Analysis Dashboard</h1>
+        <button class="dark-toggle" onclick="toggleDarkMode()">🌙</button>
+    </div>
+
+    <!-- MAIN GRID (NEW) -->
+    <div class="main-grid">
+
+        <!-- ANALYZE -->
+        <div class="card">
+            <h2>🔍 Analyze Product</h2>
+
+            <input type="text" id="productInput" placeholder="Enter product (e.g. Swiggy)">
+            <input type="text" id="targetUsers" placeholder="Target users (e.g. Students)">
+            <textarea id="customProblem" placeholder="Enter custom problem (optional)"></textarea>
+
+            <button onclick="openAnalysis()">Analyze</button>
+        </div>
+
+        <!-- COMPARE -->
+        <div class="card">
+            <h2>⚖️ Compare Products</h2>
+
+            <input type="text" id="product1" placeholder="Product 1">
+            <input type="text" id="product2" placeholder="Product 2">
+
+            <button onclick="openComparison()">Compare</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

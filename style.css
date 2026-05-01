@@ -1,0 +1,138 @@
+/* BODY BACKGROUND */
+body {
+    font-family: Arial;
+    margin: 0;
+    background: linear-gradient(135deg, #000000, #ece6ec);
+    transition: 0.3s;
+    color: #333;
+}
+
+/* CONTAINER */
+.container {
+    width: 85%;
+    margin: auto;
+    padding: 90px 0;
+}
+
+/* HEADER */
+.header {
+    position: relative;
+    text-align: center;
+    color: white;
+    margin-bottom: 20px;
+}
+
+/* CENTER TITLE */
+.header h1 {
+    margin: 0;
+}
+
+/* KEEP DARK BUTTON AT RIGHT */
+.dark-toggle {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* DARK BUTTON */
+.dark-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: #2a5298;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+}
+
+/* DARK MODE BUTTON STYLE */
+.dark .dark-toggle {
+    background: #1e293b;
+    color: #fff;
+}
+
+/* GRID LAYOUT */
+.main-grid {
+    display: flex;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+/* CARD DESIGN */
+.card {
+    flex: 1;
+    background: white;
+    padding: 60px;
+    border-radius: 18px;
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+/* INPUT FIELDS */
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* BUTTON */
+button {
+    margin-top: 15px;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    background: #2a5298;
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #1e3c72;
+}
+
+/* DARK MODE */
+.dark {
+    background: #0f172a;
+    color: white;
+}
+
+/* DARK CARDS */
+.dark .card {
+    background: #1e293b;
+    box-shadow: none;
+}
+
+/* DARK INPUTS */
+.dark input,
+.dark textarea {
+    background: #334155;
+    color: white;
+    border: 1px solid #555;
+}
+
+/* DARK BUTTON */
+.dark button {
+    background: #475569;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .main-grid {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analysis Result</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- jsPDF CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #616264, #e4e6eb);
+            color: black  ;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 85%;
+            margin: 40px auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        .card {
+            background: white ;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h3 {
+            margin-bottom: 10px;
+            color: #38bdf8;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        button {
+            display: block;
+            margin: 30px auto;
+            padding: 10px 20px;
+            background: #38bdf8;
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="title">Analysis</h1>
+
+    <div id="result"></div>
+
+    <button onclick="downloadPDF()">⬇ Download Report (PDF)</button>
+</div>
+
+<script>
+    const result = localStorage.getItem("analysisResult");
+document.getElementById("result").innerText = result;
+
+    if (data) {
+        document.getElementById("title").innerText = "📊 Analysis for " + data.product;
+
+        let html = `
+            <div class="card">
+                <h3>🎯 Target Users</h3>
+                <p>${data.users}</p>
+            </div>
+
+            <div class="card">
+                <h3>📌 Insights</h3>
+                <ul>
+                    <li>Strong usability in ${data.product}</li>
+                    <li>Feature-rich platform</li>
+                    <li>Scope for personalization</li>
+                    <li>Performance can be optimized</li>
+                </ul>
+            </div>
+        `;
+
+        if (data.problem) {
+            html += `
+                <div class="card">
+                    <h3>⚠ Custom Problem</h3>
+                    <p>${data.problem}</p>
+                </div>
+            `;
+        }
+
+        html += `
+            <div class="card">
+                <h3>💡 Improvements</h3>
+                <ul>
+                    <li>Add AI recommendations</li>
+                    <li>Improve onboarding UX</li>
+                    <li>Optimize loading speed</li>
+                </ul>
+            </div>
+        `;
+
+        document.getElementById("result").innerHTML = html;
+    }
+
+    function downloadPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        let y = 10;
+
+        doc.setFont("Helvetica", "bold");
+        doc.setFontSize(16);
+        doc.text("Product Analysis Report", 10, y);
+
+        y += 10;
+
+        doc.setFontSize(12);
+        doc.setFont("Helvetica", "normal");
+
+        if (data) {
+            doc.text(`Product: ${data.product}`, 10, y);
+            y += 10;
+
+            doc.text("Target Users:", 10, y);
+            y += 7;
+            doc.text(data.users, 10, y);
+            y += 10;
+
+            doc.text("Insights:", 10, y);
+            y += 7;
+            doc.text("- Strong usability", 10, y++);
+            doc.text("- Feature-rich platform", 10, y++);
+            doc.text("- Scope for personalization", 10, y++);
+            doc.text("- Performance improvements needed", 10, y + 5);
+            y += 15;
+
+            if (data.problem) {
+                doc.text("Custom Problem:", 10, y);
+                y += 7;
+                doc.text(data.problem, 10, y);
+                y += 10;
+            }
+
+            doc.text("Improvements:", 10, y);
+            y += 7;
+            doc.text("- Add AI recommendations", 10, y++);
+            doc.text("- Improve onboarding UX", 10, y++);
+            doc.text("- Optimize speed", 10, y + 5);
+        }
+
+        doc.save("analysis_report.pdf");
+    }
+</script>
+
+</body>
+</html>
